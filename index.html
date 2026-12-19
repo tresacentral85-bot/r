@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, viewport-fit=cover">
+  <meta name="theme-color" content="#040608">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Resultados">
+  <title>Resultados</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #040608;
+      --bg-glow-1: #0E1D24;
+      --bg-glow-2: #060A0E;
+      --bg-glow-3: #020304;
+      --card-top: #131820;
+      --card-bot: #0C1016;
+      --modal-top: #0E131B;
+      --modal-mid: #070A0F;
+      --modal-bot: #05070A;
+      --section-bg: #0C1118;
+      --table-head: #141C24;
+      --zebra: rgba(255,255,255,0.03);
+      --text-1: #FFFFFF;
+      --text-2: #CBD5E1;
+      --text-3: #64748B;
+      --hairline: rgba(255,255,255,0.12);
+      --divider: rgba(255,255,255,0.06);
+      --action-bg: #06090D;
+      --btn-bg: #121822;
+      --btn-border: rgba(255,255,255,0.16);
+      --close-bg: rgba(255,255,255,0.09);
+      --close-border: rgba(255,255,255,0.22);
+      --inactive-bg: rgba(255,255,255,0.04);
+      --inactive-border: rgba(255,255,255,0.14);
+      --inactive-text: #475569;
+      --live-dot: #34D399;
+      --amber: #FACC15;
+      --beam-core: #FFFFFF;
+      --overlay: rgba(2,4,8,0.82);
+      --shadow-tile: 0 8px 22px rgba(0,0,0,0.45);
+      --font-ui: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    body.classic {
+      --bg-base: #E6E9EE;
+      --bg-glow-1: #F2F4F7;
+      --bg-glow-2: #E5E8ED;
+      --bg-glow-3: #D6DBE2;
+      --card-top: #FFFFFF;
+      --card-bot: #F4F6F9;
+      --modal-top: #FFFFFF;
+      --modal-mid: #F6F8FA;
+      --modal-bot: #EBEEF2;
+      --section-bg: #FFFFFF;
+      --table-head: #E7EBEF;
+      --zebra: rgba(17,24,39,0.035);
+      --text-1: #111827;
+      --text-2: #4B5563;
+      --text-3: #6B7280;
+      --hairline: #D1D5DB;
+      --divider: #E5E7EB;
+      --action-bg: #EBEEF2;
+      --btn-bg: #FFFFFF;
+      --btn-border: #D1D5DB;
+      --close-bg: #E5E7EB;
+      --close-border: #D1D5DB;
+      --inactive-bg: #F3F4F6;
+      --inactive-border: #D1D5DB;
+      --inactive-text: #9CA3AF;
+      --live-dot: #15803D;
+      --amber: #B45309;
+      --beam-core: #FFFFFF;
+      --overlay: rgba(17,24,39,0.52);
+      --shadow-tile: 0 6px 18px rgba(15,23,42,0.10);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      overflow-x: hidden;
+      background-color: var(--bg-base);
+      color: var(--text-1);
+      font-family: var(--font-ui);
+      -webkit-font-smoothing: antialiased;
+      -webkit-text-size-adjust: 100%;
+      touch-action: manipulation;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100svh;
+      min-height: 100dvh;
+      background-image: radial-gradient(circle at 50% 18%, var(--bg-glow-1) 0%, var(--bg-glow-2) 55%, var(--bg-glow-3) 100%);
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    body.modal-open { overflow: hidden; }
+
+    .app {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      min-height: 100vh;
+      min-height: 100svh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      padding-top: calc(10px + env(safe-area-inset-top, 0px));
+      padding-right: calc(12px + env(safe-area-inset-right, 0px));
+      padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+      padding-left: calc(12px + env(safe-area-inset-left, 0px));
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 4px 2px 10px;
+      flex-shrink: 0;
+    }
+    .brand { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .brand h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-1);
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      white-space: nowrap;
+      border: 1px solid rgba(52,211,153,0.45);
+      background: rgba(52,211,153,0.12);
+      color: var(--live-dot);
+    }
+    .status-pill .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+    .status-pill.busy {
+      border-color: rgba(250,204,21,0.5);
+      background: rgba(250,204,21,0.12);
+      color: var(--amber);
+    }
+
+    .top-actions { display: flex; align-items: center; gap: 2px; flex-shrink: 0; }
+    .icon-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-2);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      transition: background 0.16s ease, color 0.16s ease, transform 0.12s ease;
+    }
+    .icon-btn:active { transform: scale(0.92); background: var(--close-bg); }
+    .icon-btn svg { width: 20px; height: 20px; display: block; }
+    @media (hover: hover) and (pointer: fine) {
+      .icon-btn:hover { background: var(--close-bg); color: var(--text-1); }
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      flex: 1 1 auto;
+      align-content: start;
+    }
+    @media (min-width: 640px) {
+      .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; align-content: center; }
+      .app { padding-left: 20px; padding-right: 20px; }
+    }
+    @media (max-width: 340px) {
+      .grid { gap: 8px; }
+      .brand h1 { font-size: 18px; }
+    }
+
+    @keyframes orbitBeam {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .tile {
+      position: relative;
+      display: block;
+      width: 100%;
+      min-height: 128px;
+      border: 0;
+      padding: 1.5px;
+      border-radius: 20px;
+      background: var(--hairline);
+      overflow: hidden;
+      cursor: pointer;
+      text-align: center;
+      color: inherit;
+      font-family: inherit;
+      box-shadow: var(--shadow-tile);
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease;
+    }
+    .tile::before {
+      content: "";
+      position: absolute;
+      width: 520px;
+      height: 520px;
+      top: 50%;
+      left: 50%;
+      margin-top: -260px;
+      margin-left: -260px;
+      background: conic-gradient(
+        from 0deg,
+        transparent 0deg,
+        transparent 215deg,
+        var(--accent) 275deg,
+        var(--beam-core) 300deg,
+        var(--accent) 325deg,
+        transparent 360deg
+      );
+      animation: orbitBeam 5.2s linear infinite;
+      animation-delay: var(--delay, 0s);
+      will-change: transform;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .tile:active { transform: scale(0.96); }
+    @media (hover: hover) and (pointer: fine) {
+      .tile:hover {
+        transform: translateY(-2px) scale(1.02);
+        box-shadow: 0 12px 28px rgba(0,0,0,0.5), 0 0 20px var(--accent-soft);
+      }
+      body.classic .tile:hover {
+        box-shadow: 0 12px 24px rgba(15,23,42,0.14), 0 0 16px var(--accent-soft);
+      }
+    }
+
+    .tile-inner {
+      position: relative;
+      z-index: 1;
+      height: 100%;
+      min-height: 125px;
+      border-radius: 18.5px;
+      background: linear-gradient(180deg, var(--card-top) 0%, var(--card-bot) 100%);
+      padding: 12px 8px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      overflow: hidden;
+    }
+    .tile-stripe {
+      position: absolute;
+      left: 0;
+      top: 17%;
+      bottom: 17%;
+      width: 4px;
+      border-radius: 0 4px 4px 0;
+      background: linear-gradient(180deg, transparent, var(--accent) 30%, var(--accent) 70%, transparent);
+    }
+    .tile-views {
+      position: absolute;
+      top: 7px;
+      left: 9px;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      color: var(--text-3);
+      line-height: 1;
+    }
+    .tile-views svg { width: 10px; height: 10px; opacity: 0.85; }
+    .tile-dot {
+      position: absolute;
+      top: 9px;
+      right: 9px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .tile-dot.live { background: var(--live-dot); }
+
+    .medallion {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: #FDFDFE;
+      border: 2px solid var(--accent);
+      box-shadow: 0 4px 12px var(--accent-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .medallion.sm { width: 30px; height: 30px; border-width: 1.5px; box-shadow: none; }
+    .medallion svg { width: 88%; height: 88%; display: block; }
+
+    .tile-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-1);
+      line-height: 1.15;
+      max-width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .tile-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 600;
+      color: var(--text-2);
+      background: var(--accent-bg);
+      border: 1px solid var(--accent-border);
+      line-height: 1.3;
+    }
+    body.classic .tile-badge { color: var(--accent); }
+
+    .footer {
+      text-align: center;
+      padding: 10px 6px 2px;
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      color: var(--text-3);
+      line-height: 1.4;
+      flex-shrink: 0;
+      word-break: break-word;
+    }
+
+    .backdrop {
+      position: fixed;
+      top: 0; right: 0; bottom: 0; left: 0;
+      background: var(--overlay);
+      z-index: 999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: calc(10px + env(safe-area-inset-top, 0px)) calc(10px + env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) calc(10px + env(safe-area-inset-left, 0px));
+    }
+    .backdrop.open { display: flex; }
+
+    .modal-card {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      max-height: 92vh;
+      max-height: 92dvh;
+      border-radius: 22px;
+      padding: 2px;
+      background: var(--hairline);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 22px 54px rgba(0,0,0,0.65);
+    }
+    .modal-card::before {
+      content: "";
+      position: absolute;
+      width: 1100px;
+      height: 1100px;
+      top: 50%;
+      left: 50%;
+      margin-top: -550px;
+      margin-left: -550px;
+      background: conic-gradient(
+        from 0deg,
+        transparent 0deg,
+        transparent 210deg,
+        var(--accent) 275deg,
+        var(--beam-core) 300deg,
+        var(--accent) 325deg,
+        transparent 360deg
+      );
+      animation: orbitBeam 4.4s linear infinite;
+      will-change: transform;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .modal-inner {
+      position: relative;
+      z-index: 1;
+      border-radius: 20px;
+      background: linear-gradient(180deg, var(--modal-top) 0%, var(--modal-mid) 50%, var(--modal-bot) 100%);
+      display: flex;
+      flex-direction: column;
+      max-height: calc(92vh - 4px);
+      max-height: calc(92dvh - 4px);
+      overflow: hidden;
+      color: var(--text-1);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 8px 6px 10px;
+      border-bottom: 1px solid var(--divider);
+      flex-shrink: 0;
+    }
+    .modal-head-text { flex: 1 1 auto; min-width: 0; }
+    .modal-title-row { display: flex; align-items: center; gap: 6px; min-width: 0; }
+    .modal-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: var(--text-1);
+      line-height: 1.2;
+    }
+    .contest-pill {
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 700;
+      background: var(--accent-bg);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .modal-sub {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      color: var(--text-3);
+      margin-top: 1px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .modal-sub .sub-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--live-dot); flex-shrink: 0; }
+    .close-btn {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      border: 0;
+      background: transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .close-btn span {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid var(--close-border);
+      background: var(--close-bg);
+      color: var(--text-1);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      line-height: 1;
+      font-weight: 600;
+    }
+
+    .modal-body {
+      flex: 1 1 auto;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .modal-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      border-top: 1px solid var(--divider);
+      background: var(--action-bg);
+      flex-shrink: 0;
+    }
+    .pill-btn {
+      flex: 1 1 0;
+      min-height: 40px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--btn-border);
+      background: var(--btn-bg);
+      color: var(--text-1);
+      font-family: var(--font-ui);
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .pill-btn.primary { border-color: var(--accent-border); background: var(--accent-bg); color: var(--accent); }
+    .pill-btn:disabled { opacity: 0.6; cursor: default; }
+    .pill-btn svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+    .sec-card { background: var(--section-bg); border: 1px solid var(--hairline); border-radius: 12px; overflow: hidden; }
+    .sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 5px 9px;
+      background: var(--table-head);
+      border-bottom: 1px solid var(--divider);
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-1);
+    }
+    .sec-head .tag { font-family: var(--font-mono); font-size: 9.5px; font-weight: 700; color: var(--accent); }
+    .sec-pad { padding: 8px 9px; }
+
+    .balls-row { display: flex; flex-wrap: nowrap; align-items: center; justify-content: center; gap: 5px; }
+    .ball {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: #FFFFFF;
+      background: radial-gradient(circle at 30% 25%, #3B82F6, #1E3A8A);
+      box-shadow: inset 0 -2px 4px rgba(0,0,0,0.35), 0 2px 6px rgba(0,0,0,0.28);
+      flex-shrink: 0;
+    }
+    .ball.red { background: radial-gradient(circle at 30% 25%, #FF6B81, #BE123C); }
+    .ball.gold { background: radial-gradient(circle at 30% 25%, #FDE047, #B45309); color: #111827; }
+    .ball.green { background: radial-gradient(circle at 30% 25%, #34D399, #065F46); }
+    .ball.add { background: radial-gradient(circle at 30% 25%, #FACC15, #D97706); color: #111827; border: 1.5px solid #FFFFFF; }
+    .plus-sep { font-family: var(--font-mono); font-weight: 800; font-size: 13px; color: var(--text-3); margin: 0 1px; }
+    @media (max-width: 350px) { .ball { width: 30px; height: 30px; font-size: 12px; } }
+
+    .tris-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 5px 8px; border-bottom: 1px solid var(--divider); }
+    .tris-row:last-child { border-bottom: 0; }
+    .tris-row:nth-child(even) { background: var(--zebra); }
+    .tris-meta { min-width: 0; flex: 1 1 auto; }
+    .tris-name { font-size: 11.5px; font-weight: 700; color: var(--text-1); line-height: 1.15; }
+    .tris-sub { font-family: var(--font-mono); font-size: 9px; color: var(--text-3); }
+    .tris-digits { display: flex; align-items: center; gap: 3px; flex-shrink: 0; }
+    .digit-box {
+      width: 22px; height: 24px; border-radius: 5px;
+      background: var(--accent-bg); border: 1px solid var(--accent-border);
+      color: var(--text-1); font-family: var(--font-mono); font-size: 12.5px; font-weight: 700;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .mult-tag { font-size: 8.5px; font-weight: 800; padding: 1px 4px; border-radius: 4px; background: rgba(250,204,21,0.18); color: var(--amber); margin-left: 3px; }
+
+    .gato-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; max-width: 210px; margin: 4px auto; }
+    .gato-cell {
+      height: 54px; border-radius: 10px;
+      background: var(--table-head); border: 1.5px solid var(--accent-border);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-mono); font-size: 20px; font-weight: 800; color: var(--text-1);
+    }
+    .gato-cell.star { background: linear-gradient(135deg, #FACC15, #D97706); color: #111827; border-color: #FEF08A; font-size: 24px; }
+
+    .q-row { display: flex; align-items: center; gap: 6px; padding: 2px 8px; border-bottom: 1px solid var(--divider); font-size: 10.5px; line-height: 1.25; }
+    .q-row:last-child { border-bottom: 0; }
+    .q-row:nth-child(even) { background: var(--zebra); }
+    .q-num { width: 18px; font-family: var(--font-mono); font-size: 9.5px; font-weight: 700; color: var(--text-3); text-align: center; flex-shrink: 0; }
+    .q-match { flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--text-1); font-weight: 600; }
+    .q-boxes { display: flex; align-items: center; gap: 3px; flex-shrink: 0; }
+    .q-box {
+      width: 22px; height: 17px; border-radius: 4px;
+      border: 1px solid var(--inactive-border); background: var(--inactive-bg); color: var(--inactive-text);
+      font-family: var(--font-mono); font-size: 9.5px; font-weight: 700;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .q-box.hit { background: var(--accent); border-color: var(--accent); color: #061016; font-weight: 800; }
+    body.classic .q-box.hit { color: #FFFFFF; }
+
+    .notice { font-size: 10.5px; color: var(--text-3); text-align: center; padding: 7px 10px; line-height: 1.35; }
+    .ti-card { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 10px; }
+    .ti-code {
+      min-width: 44px; padding: 4px 8px; border-radius: 8px;
+      background: var(--accent); color: #061016;
+      font-family: var(--font-mono); font-size: 13px; font-weight: 800; text-align: center;
+    }
+    body.classic .ti-code { color: #FFFFFF; }
+    .info-text { font-size: 12px; color: var(--text-2); line-height: 1.5; margin: 0; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .tile::before, .modal-card::before { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <h1>Resultados</h1>
+        <span class="status-pill" id="statusPill"><span class="dot"></span><span id="statusText">Oficial</span></span>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn" id="themeBtn" type="button" aria-label="Cambiar tema" title="Cambiar tema"></button>
+        <button class="icon-btn" id="refreshBtn" type="button" aria-label="Actualizar todo" title="Actualizar todo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/>
+          </svg>
+        </button>
+        <button class="icon-btn" id="infoBtn" type="button" aria-label="Información" title="Información">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="grid" id="grid"></main>
+
+    <footer class="footer" id="footer">Vis: 0 · Cons: 0 · Fuente: loterianacional.gob.mx</footer>
+  </div>
+
+  <div class="backdrop" id="backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card" id="modalCard">
+      <div class="modal-inner">
+        <div class="modal-head">
+          <div class="medallion sm" id="modalMedallion"></div>
+          <div class="modal-head-text">
+            <div class="modal-title-row">
+              <span class="modal-title" id="modalTitle">Resultados</span>
+              <span class="contest-pill" id="modalBadge">#—</span>
+            </div>
+            <div class="modal-sub">
+              <span class="sub-dot" id="modalLiveDot"></span>
+              <span id="modalDate">—</span>
+            </div>
+          </div>
+          <button class="close-btn" id="closeBtn" type="button" aria-label="Cerrar"><span>×</span></button>
+        </div>
+        <div class="modal-body" id="modalBody"></div>
+        <div class="modal-actions" id="modalActions">
+          <button class="pill-btn primary" id="modalRefreshBtn" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/>
+            </svg>
+            <span id="modalRefreshLabel">Actualizar</span>
+          </button>
+          <a class="pill-btn" id="modalOfficialLink" href="https://www.loterianacional.gob.mx/" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>
+            </svg>
+            <span>Oficial</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ===== PEGA AQUÍ LA URL /exec DE TU GOOGLE APPS SCRIPT ===== */
+    var API_URL = 'https://script.google.com/macros/s/AKfycbzRkGLT4oUZQVij_wiJhjgq-WPH1_5HgjetIzlxyJEa5v4f9BwJNappeZD81jlMt1u1/exec';
+
+    var DEFAULT_DRAWS = {
+      melate_suite: {
+        contestNumber: '4306', drawDate: '18/12/2026',
+        melateNumbers: ['14','16','24','28','39','49'], melateAdditional: '21', melateBolsa: '$48.5 millones',
+        revanchaNumbers: ['08','20','22','27','44','46'], revanchaBolsa: '$37.5 millones',
+        revanchitaNumbers: ['05','06','21','43','52','55'], revanchitaBolsa: '$231 millones',
+        sourceUrl: 'https://www.loterianacional.gob.mx/Melate/Resultados', isLive: false, sourceLabel: 'Referencia oficial · 18/12/2026'
+      },
+      melate_retro: {
+        contestNumber: '1695', drawDate: '15/12/2026',
+        numbers: ['03','04','05','07','09','15'], additional: '13', bolsa: '$5,000,000 MXN',
+        sourceUrl: 'https://www.loterianacional.gob.mx/MelateRetro/Resultados', isLive: false, sourceLabel: 'Referencia oficial · 15/12/2026'
+      },
+      chispazo: {
+        drawDate: '18/12/2026',
+        deLasTres: { title: 'De las Tres', timeLabel: '15:00 h', contestNumber: '12441', numbers: ['06','08','12','19','22'] },
+        clasico: { title: 'Clásico', timeLabel: '21:00 h', contestNumber: '12442', numbers: ['07','09','12','14','23'] },
+        sourceUrl: 'https://www.loterianacional.gob.mx/Chispazo/Resultados', isLive: false, sourceLabel: 'Referencia oficial · 18/12/2026'
+      },
+      tris: {
+        drawDate: '18/12/2026',
+        slots: [
+          { name: 'Medio Día', timeLabel: '13:00 h', contestNumber: '37108', digits: ['9','4','5','1','0'], multiplierActive: false },
+          { name: 'De las Tres', timeLabel: '15:00 h', contestNumber: '37109', digits: ['3','3','9','6','6'], multiplierActive: false },
+          { name: 'Extra', timeLabel: '17:00 h', contestNumber: '37110', digits: ['9','8','0','3','0'], multiplierActive: true },
+          { name: 'De las Siete', timeLabel: '19:00 h', contestNumber: '37111', digits: ['1','0','9','2','0'], multiplierActive: false },
+          { name: 'Clásico', timeLabel: '21:00 h', contestNumber: '37112', digits: ['6','9','6','5','8'], multiplierActive: false }
+        ],
+        sourceUrl: 'https://www.loterianacional.gob.mx/Tris/Resultados', isLive: false, sourceLabel: 'Referencia oficial · 18/12/2026'
+      },
+      gana_gato: {
+        contestNumber: '3102', drawDate: '17/12/2026',
+        cells: ['04','03','03','05','03','02','03','02'],
+        sourceUrl: 'https://www.loterianacional.gob.mx/GanaGato/Resultados', isLive: false, sourceLabel: 'Referencia oficial · 17/12/2026'
+      },
+      progol: {
+        contestNumber: '2363', drawDate: '14/12/2026',
+        mainOutcomes: ['L','E','E','V','E','V','L','E','L','V','E','V','V','L'],
+        revanchaOutcomes: ['L','V','V','E','V','L','L'],
+        mainMatches: [
+          'Chivas vs Cruz Azul','Levante vs Alavés','Deportivo vs Athletic','Fulham vs Brentford',
+          'Sunderland vs Nottingham','Lecce vs Sassuolo','Lazio vs Roma','Napoli vs Milán',
+          'Lorient vs Lille','Lyon vs Marsella','Rosario C. vs River Plate','Casa Pia vs Nacional',
+          'PAOK vs Panathinaikos','Beveren vs Cercle Brugge'
+        ],
+        revanchaMatches: [
+          'Rayadas vs Chivas Fem','W. Bremen vs Leverkusen','Ipswich vs Newcastle',
+          'Man. City vs Chelsea','Coventry vs Aston Villa','C. Palace vs Man. United','Rennes vs Mónaco'
+        ],
+        sourceUrl: 'https://www.loterianacional.gob.mx/Progol/Resultados', isLive: false, sourceLabel: 'Referencia oficial · 14/12/2026'
+      },
+      progol_media: {
+        contestNumber: '826', drawDate: '17/12/2026',
+        outcomes: ['L','E','E','L','L','E','E','L','V'],
+        sourceUrl: 'https://www.loterianacional.gob.mx/ProgolMediaSemana/Resultados', isLive: false, sourceLabel: 'Referencia oficial · 17/12/2026'
+      },
+      protouch: {
+        contestNumber: '899', drawDate: '15/12/2026',
+        outcomes: ['D','L','L','D','D','V','D','L','V','L','L','D','L'],
+        touchInicialCode: 'L 1', touchInicialDesc: 'Local · 1er Cuarto',
+        sourceUrl: 'https://www.loterianacional.gob.mx/Protouch/Resultados', isLive: false, sourceLabel: 'Referencia oficial · 15/12/2026'
+      }
+    };
+
+    var DRAW_DEFS = [
+      { id: 'melate_suite', label: 'Melate', modalTitle: 'Melate, Revancha y Revanchita', dark: '#FF3B5C', classic: '#B52B34', url: 'https://www.loterianacional.gob.mx/Melate/Resultados', delay: '0s' },
+      { id: 'melate_retro', label: 'Melate Retro', modalTitle: 'Melate Retro', dark: '#3B82F6', classic: '#1F3C63', url: 'https://www.loterianacional.gob.mx/MelateRetro/Resultados', delay: '-0.65s' },
+      { id: 'chispazo', label: 'Chispazo', modalTitle: 'Chispazo', dark: '#FACC15', classic: '#B88312', url: 'https://www.loterianacional.gob.mx/Chispazo/Resultados', delay: '-1.3s' },
+      { id: 'tris', label: 'Tris', modalTitle: 'Tris', dark: '#A3E635', classic: '#4D7C0F', url: 'https://www.loterianacional.gob.mx/Tris/Resultados', delay: '-1.95s' },
+      { id: 'gana_gato', label: 'Gana Gato', modalTitle: 'Gana Gato', dark: '#C084FC', classic: '#6D28D9', url: 'https://www.loterianacional.gob.mx/GanaGato/Resultados', delay: '-2.6s' },
+      { id: 'progol', label: 'Progol', modalTitle: 'Progol y Revancha', dark: '#10B981', classic: '#0D5C46', url: 'https://www.loterianacional.gob.mx/Progol/Resultados', delay: '-3.25s' },
+      { id: 'progol_media', label: 'Media Semana', modalTitle: 'Progol Media Semana', dark: '#22D3EE', classic: '#0E6B74', url: 'https://www.loterianacional.gob.mx/ProgolMediaSemana/Resultados', delay: '-3.9s' },
+      { id: 'protouch', label: 'Protouch', modalTitle: 'Protouch', dark: '#FB923C', classic: '#C2410C', url: 'https://www.loterianacional.gob.mx/Protouch/Resultados', delay: '-4.55s' }
+    ];
+
+    var state = {
+      draws: DEFAULT_DRAWS,
+      stats: { totalVisits: 0, totalConsults: 0, consults: {} },
+      isClassic: false,
+      activeId: null,
+      refreshingId: null
+    };
+
+    /* ===== HELPERS ===== */
+    function storageGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
+    function storageSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
+    function esc(s) {
+      return String(s === null || s === undefined ? '' : s)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+    function safeUrl(u) {
+      var s = String(u || '');
+      return s.indexOf('https://www.loterianacional.gob.mx/') === 0 ? s : 'https://www.loterianacional.gob.mx/';
+    }
+    function hexToRgba(hex, a) {
+      var h = String(hex || '#10B981').replace('#', '');
+      var n = parseInt(h, 16);
+      return 'rgba(' + ((n >> 16) & 255) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')';
+    }
+    function getDef(id) {
+      for (var i = 0; i < DRAW_DEFS.length; i++) if (DRAW_DEFS[i].id === id) return DRAW_DEFS[i];
+      return DRAW_DEFS[0];
+    }
+    function accentFor(def) { return state.isClassic ? def.classic : def.dark; }
+    function applyAccentVars(el, color) {
+      el.style.setProperty('--accent', color);
+      el.style.setProperty('--accent-soft', hexToRgba(color, state.isClassic ? 0.25 : 0.35));
+      el.style.setProperty('--accent-bg', hexToRgba(color, state.isClassic ? 0.11 : 0.16));
+      el.style.setProperty('--accent-border', hexToRgba(color, state.isClassic ? 0.42 : 0.50));
+    }
+    function apiReady() {
+      return API_URL && API_URL.indexOf('https://script.google.com/') === 0;
+    }
+    function apiGet(params) {
+      var qs = Object.keys(params).map(function(k) {
+        return encodeURIComponent(k) + '=' + encodeURIComponent(params[k]);
+      }).join('&');
+      return fetch(API_URL + (API_URL.indexOf('?') >= 0 ? '&' : '?') + qs, {
+        method: 'GET',
+        credentials: 'omit',
+        redirect: 'follow',
+        cache: 'no-store'
+      }).then(function(r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      });
+    }
+
+    function bumpLocalStat(id) {
+      var raw = storageGet('resultados_local_stats');
+      var st = { totalVisits: 0, totalConsults: 0, consults: {} };
+      try { if (raw) st = JSON.parse(raw); } catch (e) {}
+      if (!st.consults) st.consults = {};
+      if (id === '__visit__') st.totalVisits = (st.totalVisits || 0) + 1;
+      else if (id) {
+        st.consults[id] = (st.consults[id] || 0) + 1;
+        st.totalConsults = (st.totalConsults || 0) + 1;
+      }
+      storageSet('resultados_local_stats', JSON.stringify(st));
+      state.stats = st;
+    }
+
+    function eyeSvg() {
+      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>';
+    }
+
+    function logoSvg(id) {
+      if (id === 'melate_suite') return '<svg viewBox="0 0 64 64"><defs><linearGradient id="mlh" x1="0" y1="1" x2="1" y2="0"><stop offset="0%" stop-color="#1A3A8A"/><stop offset="100%" stop-color="#E11D48"/></linearGradient></defs><path d="M22 44 C6 33,6 15,17 15 C20 15,22 20,22 21 C22 20,25 14,29 15 C37 18,35 33,22 44 Z" fill="url(#mlh)"/><circle cx="28" cy="26" r="8" fill="#D91E36"/><circle cx="26" cy="23" r="2.2" fill="#FF9EB0"/><text x="36" y="25" font-size="8" font-weight="800" font-style="italic" fill="#143B8A">Melate</text><text x="35" y="34" font-size="5.6" font-weight="700" font-style="italic" fill="#D91E36">Revancha</text><text x="34" y="42" font-size="5.1" font-weight="700" font-style="italic" fill="#B88312">Revanchita</text></svg>';
+      if (id === 'melate_retro') return '<svg viewBox="0 0 64 64"><path d="M32 35 C15 24,15 7,26 8 C30 9,32 14,32 15 C32 14,35 8,39 8 C49 7,49 24,32 35 Z" fill="#E01E37" stroke="#143B8A" stroke-width="2"/><text x="32" y="47" text-anchor="middle" font-size="11" font-weight="800" font-style="italic" fill="#133C8B">Melate</text><text x="32" y="57" text-anchor="middle" font-size="8.5" font-weight="800" font-style="italic" fill="#E01E37">RETRO</text></svg>';
+      if (id === 'chispazo') return '<svg viewBox="0 0 64 64"><path d="M8 38 Q30 14 54 34" fill="none" stroke="#F59E0B" stroke-width="5" stroke-linecap="round"/><polygon points="46,10 49,19 58,19 51,25 53,34 46,28 39,34 41,25 34,19 43,19" fill="#FDE047" stroke="#B45309" stroke-width="1.6"/><rect x="4" y="30" width="44" height="16" rx="5" fill="#FACC15" stroke="#CA8A04" stroke-width="1.5"/><text x="26" y="41" text-anchor="middle" font-size="8.8" font-weight="900" font-style="italic" fill="#0E4F59">Chispazo</text></svg>';
+      if (id === 'tris') return '<svg viewBox="0 0 64 64"><path d="M6 34 C14 14,48 12,56 36 C48 48,18 52,10 40" fill="none" stroke="#1D4ED8" stroke-width="2.5" stroke-linecap="round"/><circle cx="48" cy="48" r="5" fill="#FACC15" stroke="#1D4ED8" stroke-width="1.6"/><circle cx="15" cy="17" r="3.5" fill="#A3E635"/><text x="32" y="39" text-anchor="middle" font-size="22" font-weight="900" font-style="italic" fill="#65A30D">Tri$</text></svg>';
+      if (id === 'gana_gato') return '<svg viewBox="0 0 64 64"><polygon points="14,41 9,19 20,26 30,15 31,34" fill="#6B21A8"/><circle cx="17" cy="30" r="2.2" fill="#FACC15"/><circle cx="24" cy="28" r="2.2" fill="#FACC15"/><ellipse cx="41" cy="34" rx="18" ry="15" fill="#7E22CE" stroke="#FACC15" stroke-width="2.4"/><text x="41" y="32" text-anchor="middle" font-size="7.6" font-weight="900" fill="#FDE047">GANA</text><text x="41" y="41" text-anchor="middle" font-size="8.5" font-weight="900" fill="#FFFFFF">GATO</text></svg>';
+      if (id === 'progol') return '<svg viewBox="0 0 64 64"><path d="M12 11 H52 L49 38 L32 56 L15 38 Z" fill="#059669" stroke="#FACC15" stroke-width="2.5"/><text x="32" y="25" text-anchor="middle" font-size="9.5" font-weight="900" fill="#FFFFFF">PRO</text><text x="32" y="34" text-anchor="middle" font-size="9.5" font-weight="900" fill="#FFFFFF">GOL</text><circle cx="32" cy="43" r="6" fill="#FFFFFF"/><circle cx="32" cy="43" r="2.8" fill="#064E3B"/></svg>';
+      if (id === 'progol_media') return '<svg viewBox="0 0 64 64"><rect x="6" y="13" width="52" height="38" rx="9" fill="#0284C7" stroke="#67E8F9" stroke-width="2.4"/><line x1="32" y1="16" x2="32" y2="48" stroke="rgba(255,255,255,0.6)" stroke-width="1.8"/><text x="21" y="38" text-anchor="middle" font-size="13" font-weight="900" fill="#FFFFFF">MS</text><text x="44" y="40" text-anchor="middle" font-size="18" font-weight="900" fill="#FDE047">9</text></svg>';
+      return '<svg viewBox="0 0 64 64"><path d="M10 11 H54 L51 39 L32 56 L13 39 Z" fill="#F97316" stroke="#1E3A8A" stroke-width="2.3"/><path d="M10 11 H54 L52 26 H12 Z" fill="#1D4ED8"/><text x="32" y="22" text-anchor="middle" font-size="9.5" font-weight="900" fill="#FFFFFF">PRO</text><text x="32" y="35" text-anchor="middle" font-size="8.2" font-weight="900" fill="#1E3A8A">TOUCH</text><ellipse cx="32" cy="45" rx="8" ry="4.5" fill="#7C2D12"/><line x1="27" y1="45" x2="37" y2="45" stroke="#FFFFFF" stroke-width="1.6"/></svg>';
+    }
+
+    function badgeTextFor(id) {
+      var d = state.draws[id];
+      if (!d) return '#—';
+      if (id === 'chispazo') return (d.clasico && d.clasico.contestNumber) ? '#' + d.clasico.contestNumber : 'Diario';
+      if (id === 'tris') return '5 diarios';
+      return d.contestNumber ? '#' + d.contestNumber : 'Oficial';
+    }
+
+    function renderThemeIcon() {
+      var btn = document.getElementById('themeBtn');
+      if (state.isClassic) {
+        btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+        btn.title = 'Modo oscuro';
+      } else {
+        btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
+        btn.title = 'Modo clásico gris claro';
+      }
+    }
+
+    function renderGrid() {
+      var grid = document.getElementById('grid');
+      var html = '';
+      for (var i = 0; i < DRAW_DEFS.length; i++) {
+        var def = DRAW_DEFS[i], d = state.draws[def.id] || {}, color = accentFor(def);
+        var views = (state.stats.consults && state.stats.consults[def.id]) ? state.stats.consults[def.id] : 0;
+        html += '<button type="button" class="tile" data-id="' + esc(def.id) + '" style="--delay:' + def.delay + ';--accent:' + color + ';--accent-soft:' + hexToRgba(color, state.isClassic ? 0.25 : 0.35) + ';--accent-bg:' + hexToRgba(color, state.isClassic ? 0.11 : 0.16) + ';--accent-border:' + hexToRgba(color, state.isClassic ? 0.42 : 0.5) + ';">'
+          + '<div class="tile-inner"><span class="tile-stripe"></span>'
+          + (views > 0 ? '<span class="tile-views">' + eyeSvg() + '<span>' + esc(views) + '</span></span>' : '')
+          + '<span class="tile-dot' + (d.isLive ? ' live' : '') + '"></span>'
+          + '<div class="medallion">' + logoSvg(def.id) + '</div>'
+          + '<div class="tile-title">' + esc(def.label) + '</div>'
+          + '<span class="tile-badge">' + esc(badgeTextFor(def.id)) + '</span>'
+          + '</div></button>';
+      }
+      grid.innerHTML = html;
+      var btns = grid.querySelectorAll('.tile');
+      for (var j = 0; j < btns.length; j++) btns[j].addEventListener('click', onTileClick);
+    }
+
+    function renderFooter() {
+      document.getElementById('footer').textContent = 'Vis: ' + (state.stats.totalVisits || 0) + ' · Cons: ' + (state.stats.totalConsults || 0) + ' · Fuente: loterianacional.gob.mx';
+    }
+
+    function setStatus(text, busy) {
+      var pill = document.getElementById('statusPill');
+      document.getElementById('statusText').textContent = text;
+      if (busy) pill.classList.add('busy'); else pill.classList.remove('busy');
+    }
+
+    function onTileClick(e) {
+      var id = e.currentTarget.getAttribute('data-id');
+      if (id) openDrawModal(id);
+    }
+
+    function renderBalls(nums, add, cls) {
+      var out = '<div class="balls-row">', list = nums || [];
+      for (var i = 0; i < list.length; i++) out += '<span class="ball ' + (cls || '') + '">' + esc(list[i]) + '</span>';
+      if (add) out += '<span class="plus-sep">+</span><span class="ball add">' + esc(add) + '</span>';
+      return out + '</div>';
+    }
+
+    function renderQuiniela(outcomes, labels, matchNames) {
+      var out = '', arr = outcomes || [];
+      for (var i = 0; i < arr.length; i++) {
+        var pick = String(arr[i] || '').toUpperCase();
+        var title = (matchNames && matchNames[i]) ? matchNames[i] : ('Partido ' + (i + 1));
+        out += '<div class="q-row"><span class="q-num">' + (i + 1) + '</span><span class="q-match">' + esc(title) + '</span><span class="q-boxes">';
+        for (var k = 0; k < labels.length; k++) {
+          var lb = labels[k];
+          out += '<span class="q-box' + (pick === lb ? ' hit' : '') + '">' + lb + '</span>';
+        }
+        out += '</span></div>';
+      }
+      return out;
+    }
+
+    function buildModalBody(id) {
+      var d = state.draws[id] || {};
+      if (id === 'melate_suite') {
+        return '<div class="sec-card"><div class="sec-head"><span>Melate</span><span class="tag">' + esc(d.melateBolsa || '') + '</span></div><div class="sec-pad">' + renderBalls(d.melateNumbers, d.melateAdditional, 'red') + '</div></div>'
+          + '<div class="sec-card"><div class="sec-head"><span>Revancha</span><span class="tag">' + esc(d.revanchaBolsa || '') + '</span></div><div class="sec-pad">' + ((d.revanchaNumbers && d.revanchaNumbers.length) ? renderBalls(d.revanchaNumbers, '', '') : '<div class="notice">Sin datos de Revancha en esta carga.</div>') + '</div></div>'
+          + '<div class="sec-card"><div class="sec-head"><span>Revanchita</span><span class="tag">' + esc(d.revanchitaBolsa || '') + '</span></div><div class="sec-pad">' + ((d.revanchitaNumbers && d.revanchitaNumbers.length) ? renderBalls(d.revanchitaNumbers, '', 'gold') : '<div class="notice">Sin datos de Revanchita en esta carga.</div>') + '</div></div>';
+      }
+      if (id === 'melate_retro') {
+        return '<div class="sec-card"><div class="sec-head"><span>Combinación ganadora</span><span class="tag">' + esc(d.bolsa || '') + '</span></div><div class="sec-pad">' + renderBalls(d.numbers, d.additional, '') + '</div></div>';
+      }
+      if (id === 'chispazo') {
+        var t = d.deLasTres || {}, c = d.clasico || {};
+        return '<div class="sec-card"><div class="sec-head"><span>' + esc(t.title || 'De las Tres') + ' · ' + esc(t.timeLabel || '15:00 h') + '</span><span class="tag">#' + esc(t.contestNumber || '—') + '</span></div><div class="sec-pad">' + renderBalls(t.numbers, '', 'gold') + '</div></div>'
+          + '<div class="sec-card"><div class="sec-head"><span>' + esc(c.title || 'Clásico') + ' · ' + esc(c.timeLabel || '21:00 h') + '</span><span class="tag">#' + esc(c.contestNumber || '—') + '</span></div><div class="sec-pad">' + renderBalls(c.numbers, '', 'green') + '</div></div>';
+      }
+      if (id === 'tris') {
+        var slots = d.slots || [], sHtml = '<div class="sec-card">';
+        for (var i = 0; i < slots.length; i++) {
+          var s = slots[i], digs = '';
+          for (var j = 0; j < (s.digits || []).length; j++) digs += '<span class="digit-box">' + esc(s.digits[j]) + '</span>';
+          sHtml += '<div class="tris-row"><div class="tris-meta"><div class="tris-name">' + esc(s.name) + (s.multiplierActive ? '<span class="mult-tag">MULT</span>' : '') + '</div><div class="tris-sub">' + esc(s.timeLabel) + ' · #' + esc(s.contestNumber) + '</div></div><div class="tris-digits">' + digs + '</div></div>';
+        }
+        return sHtml + '</div>';
+      }
+      if (id === 'gana_gato') {
+        var cells = d.cells || ['—','—','—','—','—','—','—','—'];
+        var order = [cells[0], cells[1], cells[2], cells[3], '★', cells[4], cells[5], cells[6], cells[7]];
+        var gHtml = '<div class="sec-card"><div class="sec-head"><span>Tablero 3×3</span><span class="tag">Centro comodín</span></div><div class="sec-pad"><div class="gato-grid">';
+        for (var g = 0; g < order.length; g++) gHtml += '<div class="gato-cell' + (g === 4 ? ' star' : '') + '">' + esc(order[g]) + '</div>';
+        return gHtml + '</div></div></div>';
+      }
+      if (id === 'progol') {
+        var revBody = (d.revanchaOutcomes && d.revanchaOutcomes.length)
+          ? renderQuiniela(d.revanchaOutcomes, ['L','E','V'], d.revanchaMatches)
+          : '<div class="notice">Revancha no disponible en esta respuesta rápida. Consulta el portal oficial.</div>';
+        return '<div class="sec-card"><div class="sec-head"><span>Quiniela principal (14)</span><span class="tag">L · E · V</span></div>' + renderQuiniela(d.mainOutcomes, ['L','E','V'], d.mainMatches) + '</div>'
+          + '<div class="sec-card"><div class="sec-head"><span>Revancha (7)</span><span class="tag">L · E · V</span></div>' + revBody + '</div>';
+      }
+      if (id === 'progol_media') {
+        return '<div class="sec-card"><div class="sec-head"><span>Quiniela media semana (9)</span><span class="tag">L · E · V</span></div>' + renderQuiniela(d.outcomes, ['L','E','V'], null) + '</div>';
+      }
+      if (id === 'protouch') {
+        return '<div class="sec-card"><div class="sec-head"><span>Protouch Inicial</span><span class="tag">1er TD</span></div><div class="ti-card"><span style="font-size:11.5px;color:var(--text-2);font-weight:600;">' + esc(d.touchInicialDesc || 'Consultar portal oficial') + '</span><span class="ti-code">' + esc(d.touchInicialCode || '—') + '</span></div></div>'
+          + '<div class="sec-card"><div class="sec-head"><span>Partidos (13)</span><span class="tag">L · D · V</span></div>' + renderQuiniela(d.outcomes, ['L','D','V'], null) + '</div>';
+      }
+      return '';
+    }
+
+    function openDrawModal(id) {
+      state.activeId = id;
+      var def = getDef(id), d = state.draws[id] || {}, color = accentFor(def);
+      applyAccentVars(document.getElementById('modalCard'), color);
+      document.getElementById('modalMedallion').innerHTML = logoSvg(id);
+      document.getElementById('modalTitle').textContent = def.modalTitle;
+      document.getElementById('modalBadge').textContent = badgeTextFor(id);
+
+      var views = (state.stats.consults && state.stats.consults[id]) ? state.stats.consults[id] : 0;
+      document.getElementById('modalDate').textContent = (d.drawDate || d.sourceLabel || 'Oficial') + ' · 👁 ' + views;
+      document.getElementById('modalLiveDot').style.background = d.isLive ? 'var(--live-dot)' : color;
+      document.getElementById('modalBody').innerHTML = buildModalBody(id);
+      document.getElementById('modalBody').scrollTop = 0;
+      document.getElementById('modalActions').style.display = 'flex';
+      document.getElementById('modalOfficialLink').setAttribute('href', safeUrl(d.sourceUrl || def.url));
+      document.getElementById('modalRefreshLabel').textContent = (state.refreshingId === id) ? 'Actualizando…' : 'Actualizar';
+      document.getElementById('modalRefreshBtn').disabled = (state.refreshingId === id);
+
+      document.body.classList.add('modal-open');
+      document.getElementById('backdrop').classList.add('open');
+
+      if (apiReady()) {
+        apiGet({ action: 'consult', id: id }).then(function(res) {
+          if (res && res.stats) {
+            state.stats = res.stats;
+            renderFooter();
+            renderGrid();
+            if (state.activeId === id) {
+              var nv = (res.stats.consults && res.stats.consults[id]) ? res.stats.consults[id] : views;
+              document.getElementById('modalDate').textContent = (d.drawDate || d.sourceLabel || 'Oficial') + ' · 👁 ' + nv;
+            }
+          }
+        }).catch(function() {});
+      } else {
+        bumpLocalStat(id);
+        renderFooter();
+        renderGrid();
+        var lv = (state.stats.consults && state.stats.consults[id]) ? state.stats.consults[id] : views;
+        document.getElementById('modalDate').textContent = (d.drawDate || d.sourceLabel || 'Oficial') + ' · 👁 ' + lv;
+      }
+    }
+
+    function openInfoModal() {
+      state.activeId = 'info';
+      applyAccentVars(document.getElementById('modalCard'), state.isClassic ? '#0D5C46' : '#34D399');
+      document.getElementById('modalMedallion').innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="#0D5C46" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>';
+      document.getElementById('modalTitle').textContent = 'Acerca de Resultados';
+      document.getElementById('modalBadge').textContent = 'Info';
+      document.getElementById('modalDate').textContent = 'Vis: ' + (state.stats.totalVisits || 0) + ' · Cons: ' + (state.stats.totalConsults || 0);
+      document.getElementById('modalBody').innerHTML = '<div class="sec-card"><div class="sec-pad" style="display:flex;flex-direction:column;gap:8px;">'
+        + '<p class="info-text">Consulta compacta de resultados de los 8 sorteos y concursos deportivos de México con enlaces directos a <strong>loterianacional.gob.mx</strong>.</p>'
+        + '<p class="info-text">Aplicación independiente meramente informativa. No vende boletos, no realiza apuestas ni está afiliada a la Lotería Nacional.</p>'
+        + '</div></div>';
+      document.getElementById('modalActions').style.display = 'none';
+      document.body.classList.add('modal-open');
+      document.getElementById('backdrop').classList.add('open');
+    }
+
+    function closeModal() {
+      state.activeId = null;
+      document.getElementById('backdrop').classList.remove('open');
+      document.body.classList.remove('modal-open');
+    }
+
+    function loadAll(force, countVisit) {
+      if (!apiReady()) {
+        if (countVisit) bumpLocalStat('__visit__');
+        renderFooter();
+        renderGrid();
+        return;
+      }
+      setStatus(force ? 'Actualizando…' : 'Sincronizando…', true);
+      apiGet({ action: 'all', refresh: force ? '1' : '0', visit: countVisit ? '1' : '0' })
+        .then(function(res) {
+          if (res && res.draws) state.draws = res.draws;
+          if (res && res.stats) state.stats = res.stats;
+          renderGrid();
+          renderFooter();
+          setStatus(force ? 'En vivo' : 'Oficial', false);
+        })
+        .catch(function() {
+          setStatus('Referencia', false);
+        });
+    }
+
+    function refreshActive() {
+      var id = state.activeId;
+      if (!id || id === 'info' || !apiReady()) return;
+      state.refreshingId = id;
+      document.getElementById('modalRefreshLabel').textContent = 'Actualizando…';
+      document.getElementById('modalRefreshBtn').disabled = true;
+      apiGet({ action: 'refresh', id: id })
+        .then(function(res) {
+          state.refreshingId = null;
+          if (res && res.ok && res.data) {
+            state.draws[id] = res.data;
+            if (res.stats) state.stats = res.stats;
+            renderGrid();
+            renderFooter();
+            if (state.activeId === id) {
+              document.getElementById('modalBody').innerHTML = buildModalBody(id);
+              document.getElementById('modalBadge').textContent = badgeTextFor(id);
+              document.getElementById('modalLiveDot').style.background = res.data.isLive ? 'var(--live-dot)' : accentFor(getDef(id));
+            }
+          }
+          document.getElementById('modalRefreshLabel').textContent = 'Actualizar';
+          document.getElementById('modalRefreshBtn').disabled = false;
+        })
+        .catch(function() {
+          state.refreshingId = null;
+          document.getElementById('modalRefreshLabel').textContent = 'Actualizar';
+          document.getElementById('modalRefreshBtn').disabled = false;
+        });
+    }
+
+    /* ===== EVENTOS ===== */
+    document.getElementById('themeBtn').addEventListener('click', function() {
+      state.isClassic = !state.isClassic;
+      if (state.isClassic) document.body.classList.add('classic');
+      else document.body.classList.remove('classic');
+      storageSet('resultados_theme', state.isClassic ? 'classic' : 'dark');
+      renderThemeIcon();
+      renderGrid();
+      if (state.activeId && state.activeId !== 'info') {
+        applyAccentVars(document.getElementById('modalCard'), accentFor(getDef(state.activeId)));
+      }
+    });
+    document.getElementById('refreshBtn').addEventListener('click', function() { loadAll(true, false); });
+    document.getElementById('infoBtn').addEventListener('click', openInfoModal);
+    document.getElementById('closeBtn').addEventListener('click', closeModal);
+    document.getElementById('modalRefreshBtn').addEventListener('click', refreshActive);
+    document.getElementById('backdrop').addEventListener('click', function(e) {
+      if (e.target === this) closeModal();
+    });
+    document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeModal(); });
+
+    (function init() {
+      state.isClassic = (storageGet('resultados_theme') === 'classic');
+      if (state.isClassic) document.body.classList.add('classic');
+      renderThemeIcon();
+      renderGrid();
+      renderFooter();
+      loadAll(false, true);
+    })();
+  </script>
+</body>
+</html>
